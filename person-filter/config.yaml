@@ -1,0 +1,34 @@
+name: "Person Filter"
+slug: "person_filter"
+version: "1.0.0"
+description: "Локальная проверка снимков камер на наличие людей (YOLOv8n ONNX) с зонами исключения"
+url: "https://github.com/d-eganov/ha-addons"
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+map:
+  - share:rw
+ports:
+  8000/tcp: 8000
+ports_description:
+  8000/tcp: HTTP API проверки снимков
+watchdog: "http://[HOST]:[PORT:8000]/health"
+options:
+  confidence: 0.35
+  iou_threshold: 0.45
+  min_box_height_px: 20
+  debug_save: true
+  debug_dir: "/share/smtp2mqtt/debug"
+  debug_keep_last: 100
+  exclude_zones_json: "{}"
+schema:
+  confidence: "float(0.05,0.95)"
+  iou_threshold: "float(0.05,0.95)"
+  min_box_height_px: "int(0,500)"
+  debug_save: "bool"
+  debug_dir: "str"
+  debug_keep_last: "int(0,5000)"
+  exclude_zones_json: "str"
